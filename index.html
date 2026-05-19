@@ -9,8 +9,130 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+
+    <style>
+      /* ── Loading Screen ── */
+      .loading-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 500;
+        background-image: url("showertiles.jpg");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: 28%;
+        opacity: 1;
+        transition: opacity 0.9s ease;
+      }
+
+      .loading-screen.fade-out {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .loading-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .loading-status {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+
+      .loading-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.4);
+        animation: dotPulse 1.4s ease-in-out infinite;
+      }
+
+      .loading-dot:nth-child(2) { animation-delay: 0.2s; }
+      .loading-dot:nth-child(3) { animation-delay: 0.4s; }
+
+      @keyframes dotPulse {
+        0%, 80%, 100% { background: rgba(255,255,255,0.3); transform: scale(1); }
+        40%            { background: rgba(255,255,255,0.95); transform: scale(1.3); }
+      }
+
+      .loading-heading {
+        margin: 0;
+        font-family: 'Playfair Display', serif;
+        font-size: 80px;
+        font-weight: 700;
+        font-style: italic;
+        color: #fff;
+        letter-spacing: 0.02em;
+        line-height: 0.95;
+        text-align: center;
+        text-shadow: 0 2px 16px rgba(0,0,0,0.35);
+        min-height: 1em;
+      }
+
+      .loading-heading .era-word {
+        color: #cde3b5;
+      }
+
+      .loading-sub {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.85);
+        text-shadow: 0 1px 10px rgba(0,0,0,0.6);
+        min-height: 1.4em;
+        text-align: center;
+      }
+
+      .loading-type-cursor {
+        display: inline;
+        color: #fff;
+        font-weight: 300;
+        animation: blink 0.6s step-end infinite;
+      }
+
+      @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50%       { opacity: 0; }
+      }
+
+      /* Showerhead visible above loader; drops stay behind widgets */
+      .shower-wrap {
+        z-index: 600 !important;
+      }
+      .shower-drops {
+        position: fixed;
+        height: 700px;
+        z-index: 3;
+        overflow: visible;
+        opacity: 0;
+        transition: opacity 1.4s ease;
+      }
+      body.water-on .shower-drops { opacity: 1; }
+    </style>
   </head>
   <body>
+
+    <!-- ══ LOADING SCREEN ══ -->
+    <div class="loading-screen" id="loadingScreen">
+      <div class="loading-content">
+        <p class="loading-sub" id="loadSub"></p>
+        <div class="loading-status">
+          <span class="loading-dot"></span>
+          <span class="loading-dot"></span>
+          <span class="loading-dot"></span>
+        </div>
+      </div>
+    </div>
+
     <div class="heading-clip">
       <h1 class="main-heading">
         <span id="typedMain"></span
@@ -75,8 +197,9 @@
         alt="Showerhead"
         draggable="false"
       />
-      <div class="shower-drops" id="showerDrops"></div>
     </div>
+    <!-- Drops separate so they stay behind widgets -->
+    <div class="shower-drops" id="showerDrops"></div>
 
     <!-- Weather widget -->
     <div class="widget weather-widget">
@@ -107,7 +230,6 @@
     </div>
 
     <!-- Music widget (horizontal bar) -->
-     
     <div class="widget music-widget" id="musicWidget">
       <div class="music-bar">
         <div class="music-art" id="musicArt"></div>
@@ -135,23 +257,10 @@
             </svg>
           </button>
           <button class="music-btn music-play" id="playBtn">
-            <svg
-              id="playIcon"
-              width="14"
-              height="14"
-              viewBox="0 0 14 14"
-              fill="currentColor"
-            >
+            <svg id="playIcon" width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
               <polygon points="2,0 14,7 2,14" />
             </svg>
-            <svg
-              id="pauseIcon"
-              width="14"
-              height="14"
-              viewBox="0 0 14 14"
-              fill="currentColor"
-              style="display: none"
-            >
+            <svg id="pauseIcon" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" style="display: none">
               <rect x="1" y="0" width="4" height="14" rx="1.5" />
               <rect x="9" y="0" width="4" height="14" rx="1.5" />
             </svg>
@@ -165,12 +274,7 @@
         </div>
         <div class="karaoke-toggle-row">
           <span class="karaoke-toggle-label">Karaoke</span>
-          <button
-            class="toggle-switch"
-            id="karaokeBtn"
-            role="switch"
-            aria-checked="false"
-          >
+          <button class="toggle-switch" id="karaokeBtn" role="switch" aria-checked="false">
             <span class="toggle-knob"></span>
           </button>
         </div>
@@ -186,46 +290,16 @@
     <div class="widget thoughts-widget">
       <p class="widget-label">Shower Thoughts</p>
       <div class="thoughts-empty">
-        <svg
-          width="32"
-          height="32"
-          viewBox="0 0 32 32"
-          fill="none"
-          class="thoughts-mic-icon"
-        >
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" class="thoughts-mic-icon">
           <circle cx="16" cy="13" r="5" stroke="#fff" stroke-width="1.5" />
-          <path
-            d="M7 15C7 15 7 23 16 23C25 23 25 15 25 15"
-            stroke="#fff"
-            stroke-width="1.5"
-            fill="none"
-            stroke-linecap="round"
-          />
-          <line
-            x1="16"
-            y1="23"
-            x2="16"
-            y2="28"
-            stroke="#fff"
-            stroke-width="1.5"
-            stroke-linecap="round"
-          />
-          <line
-            x1="11"
-            y1="28"
-            x2="21"
-            y2="28"
-            stroke="#fff"
-            stroke-width="1.5"
-            stroke-linecap="round"
-          />
+          <path d="M7 15C7 15 7 23 16 23C25 23 25 15 25 15" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" />
+          <line x1="16" y1="23" x2="16" y2="28" stroke="#fff" stroke-width="1.5" stroke-linecap="round" />
+          <line x1="11" y1="28" x2="21" y2="28" stroke="#fff" stroke-width="1.5" stroke-linecap="round" />
         </svg>
         <p class="thoughts-empty-title">No thoughts yet</p>
         <p class="thoughts-empty-hint">
           Say
-          <span class="thoughts-trigger"
-            >"Hey Shower,<br />record this thought"</span
-          >
+          <span class="thoughts-trigger">"Hey Shower,<br />record this thought"</span>
           to save your first one.
         </p>
       </div>
@@ -268,9 +342,7 @@
         </div>
         <div class="color-modal-footer">
           <div class="color-modal-swatch" id="colorSwatch"></div>
-          <span class="color-modal-hex" id="colorLabel"
-            >Touch wheel to pick</span
-          >
+          <span class="color-modal-hex" id="colorLabel">Touch wheel to pick</span>
         </div>
         <button class="color-done-btn" id="colorDoneBtn">Done</button>
       </div>
@@ -285,6 +357,78 @@
       <div class="steam s5"></div>
     </div>
 
+    <!-- ══ LOADING SCREEN SCRIPT — runs first ══ -->
+    <script>
+      const loadScreen = document.getElementById('loadingScreen');
+      const loadSub    = document.getElementById('loadSub');
+
+      const loadMessages = [
+        'motion detected',
+        'powering on',
+        'loading your customizations',
+      ];
+
+      function typeText(el, text, cb, speed) {
+        speed = speed || 70;
+        el.textContent = '';
+        var i = 0;
+        var cursor = document.createElement('span');
+        cursor.className = 'loading-type-cursor';
+        cursor.textContent = '|';
+        el.appendChild(cursor);
+        function tick() {
+          if (i < text.length) {
+            el.insertBefore(document.createTextNode(text[i++]), cursor);
+            setTimeout(tick, speed);
+          } else {
+            setTimeout(function() {
+              if (cursor.parentNode) cursor.parentNode.removeChild(cursor);
+              cb && cb();
+            }, 380);
+          }
+        }
+        tick();
+      }
+
+
+      function runSubMessages(idx, cb) {
+        if (idx >= loadMessages.length) {
+          cb && cb();
+          return;
+        }
+        typeText(loadSub, loadMessages[idx], function() {
+          // small pause between messages
+          setTimeout(function() {
+            runSubMessages(idx + 1, cb);
+          }, 180);
+        }, 60);
+      }
+
+      // Sequence: motion detected -> powering on -> [water starts] loading your customizations -> fade
+      function runLoadSequence() {
+        typeText(loadSub, loadMessages[0], function() {
+          setTimeout(function() {
+            typeText(loadSub, loadMessages[1], function() {
+              setTimeout(function() {
+                // Water starts as "loading your customizations" begins typing
+                if (window.alignDropsToShower) window.alignDropsToShower();
+                document.body.classList.add('water-on');
+                typeText(loadSub, loadMessages[2], function() {
+                  setTimeout(function() {
+                    loadScreen.classList.add('fade-out');
+                    setTimeout(function() {
+                      loadScreen.style.display = 'none';
+                    }, 950);
+                  }, 600);
+                }, 60);
+              }, 180);
+            }, 60);
+          }, 180);
+        }, 60);
+      }
+      runLoadSequence();
+    </script>
+
     <script>
       const container = document.getElementById("thermoContainer");
       const fill = document.getElementById("thermoFill");
@@ -292,9 +436,7 @@
       const zoneEl = document.getElementById("tempZone");
       const snapBtn = document.getElementById("snapBtn");
 
-      const MIN = 20,
-        MAX = 45,
-        REC = 38;
+      const MIN = 20, MAX = 45, REC = 38;
 
       let isDragging = false;
       let fillPct = 52;
@@ -307,23 +449,14 @@
         { max: Infinity, label: "Too Hot", color: "#e05c3a" },
       ];
 
-      function pctToTemp(p) {
-        return MIN + (p / 100) * (MAX - MIN);
-      }
-      function tempToPct(t) {
-        return ((t - MIN) / (MAX - MIN)) * 100;
-      }
-      function getZone(t) {
-        return ZONES.find((z) => t < z.max);
-      }
+      function pctToTemp(p) { return MIN + (p / 100) * (MAX - MIN); }
+      function tempToPct(t) { return ((t - MIN) / (MAX - MIN)) * 100; }
+      function getZone(t) { return ZONES.find((z) => t < z.max); }
 
       function setFill(pct, animate) {
         fillPct = Math.max(0, Math.min(100, pct));
-        fill.style.transition = animate
-          ? "height 0.5s cubic-bezier(0.4,0,0.2,1)"
-          : "height 0.05s linear";
+        fill.style.transition = animate ? "height 0.5s cubic-bezier(0.4,0,0.2,1)" : "height 0.05s linear";
         fill.style.height = fillPct + "%";
-
         const temp = Math.round(pctToTemp(fillPct));
         const zone = getZone(temp);
         tempEl.textContent = temp;
@@ -338,34 +471,13 @@
         return ((bottom - clientY) / h) * 100;
       }
 
-      container.addEventListener("mousedown", (e) => {
-        isDragging = true;
-        setFill(pctFromY(e.clientY));
-      });
-      document.addEventListener("mousemove", (e) => {
-        if (isDragging) setFill(pctFromY(e.clientY));
-      });
+      container.addEventListener("mousedown", (e) => { isDragging = true; setFill(pctFromY(e.clientY)); });
+      document.addEventListener("mousemove", (e) => { if (isDragging) setFill(pctFromY(e.clientY)); });
       document.addEventListener("mouseup", () => (isDragging = false));
-
-      container.addEventListener(
-        "touchstart",
-        (e) => {
-          isDragging = true;
-          setFill(pctFromY(e.touches[0].clientY));
-        },
-        { passive: true },
-      );
-      document.addEventListener(
-        "touchmove",
-        (e) => {
-          if (isDragging) setFill(pctFromY(e.touches[0].clientY));
-        },
-        { passive: true },
-      );
+      container.addEventListener("touchstart", (e) => { isDragging = true; setFill(pctFromY(e.touches[0].clientY)); }, { passive: true });
+      document.addEventListener("touchmove", (e) => { if (isDragging) setFill(pctFromY(e.touches[0].clientY)); }, { passive: true });
       document.addEventListener("touchend", () => (isDragging = false));
-
       snapBtn.addEventListener("click", () => setFill(tempToPct(REC), true));
-
       setFill(fillPct);
     </script>
 
@@ -381,101 +493,87 @@
         dropsEl.appendChild(d);
       }
 
+      /* ── Position drops to match showerhead ── */
+      window.alignDropsToShower = function() {
+        const img = document.querySelector(".shower-img");
+        if (!img) return;
+        const rect = img.getBoundingClientRect();
+        const dropsTop  = rect.top + rect.height * 0.84;
+        const dropsLeft = rect.left + rect.width * 0.08;
+        const dropsWidth = rect.width * 0.84;
+        dropsEl.style.top   = dropsTop + "px";
+        dropsEl.style.left  = dropsLeft + "px";
+        dropsEl.style.width = dropsWidth + "px";
+      };
+
+      // Align immediately, on load, and on resize
+      window.alignDropsToShower();
+      window.addEventListener("load", window.alignDropsToShower);
+      window.addEventListener("resize", window.alignDropsToShower);
+
       /* ── Music ── */
       const songs = [
         {
-          title: "Weightless",
-          artist: "Marconi Union",
-          duration: 480,
+          title: "Weightless", artist: "Marconi Union", duration: 480,
           color: "linear-gradient(135deg,#6b8f71,#3d5a45)",
           lyrics: [
-            { t: 0, l: "♪" },
-            { t: 25, l: "a stillness fills the air" },
-            { t: 55, l: "weightless, floating by" },
-            { t: 85, l: "let the tension fade away" },
-            { t: 115, l: "breathe in, breathe out" },
-            { t: 150, l: "nothing holds you here" },
-            { t: 185, l: "drift into the quiet" },
-            { t: 225, l: "let the world dissolve" },
-            { t: 265, l: "weightless, weightless..." },
-            { t: 310, l: "in this moment, nothing matters" },
-            { t: 370, l: "just the sound, the warmth" },
-            { t: 430, l: "floating home at last" },
-            { t: 460, l: "♪" },
+            { t: 0, l: "♪" }, { t: 25, l: "a stillness fills the air" }, { t: 55, l: "weightless, floating by" },
+            { t: 85, l: "let the tension fade away" }, { t: 115, l: "breathe in, breathe out" },
+            { t: 150, l: "nothing holds you here" }, { t: 185, l: "drift into the quiet" },
+            { t: 225, l: "let the world dissolve" }, { t: 265, l: "weightless, weightless..." },
+            { t: 310, l: "in this moment, nothing matters" }, { t: 370, l: "just the sound, the warmth" },
+            { t: 430, l: "floating home at last" }, { t: 460, l: "♪" },
           ],
         },
         {
-          title: "Sunset Lover",
-          artist: "Petit Biscuit",
-          duration: 236,
+          title: "Sunset Lover", artist: "Petit Biscuit", duration: 236,
           color: "linear-gradient(135deg,#e8a87c,#c0634a)",
           lyrics: [
-            { t: 0, l: "chasing golden hours" },
-            { t: 22, l: "beneath the fading sun" },
-            { t: 44, l: "your silhouette is all I need" },
-            { t: 68, l: "sunset lover, come undone" },
-            { t: 92, l: "the colors fade so slowly" },
-            { t: 116, l: "we stay until they're gone" },
-            { t: 140, l: "sunset lover, stay with me" },
-            { t: 165, l: "until the night rolls on" },
-            { t: 190, l: "drifting with the tide" },
-            { t: 215, l: "nowhere left to hide" },
+            { t: 0, l: "chasing golden hours" }, { t: 22, l: "beneath the fading sun" },
+            { t: 44, l: "your silhouette is all I need" }, { t: 68, l: "sunset lover, come undone" },
+            { t: 92, l: "the colors fade so slowly" }, { t: 116, l: "we stay until they're gone" },
+            { t: 140, l: "sunset lover, stay with me" }, { t: 165, l: "until the night rolls on" },
+            { t: 190, l: "drifting with the tide" }, { t: 215, l: "nowhere left to hide" },
           ],
         },
         {
-          title: "Bloom",
-          artist: "The Paper Kites",
-          duration: 218,
+          title: "Bloom", artist: "The Paper Kites", duration: 218,
           color: "linear-gradient(135deg,#8fb3d9,#4a78a8)",
           lyrics: [
-            { t: 0, l: "in the morning light you bloom" },
-            { t: 26, l: "like the flowers after rain" },
-            { t: 52, l: "can't you see I'm falling too" },
-            { t: 78, l: "softly calling out your name" },
-            { t: 104, l: "I'm caught beneath your glow" },
-            { t: 130, l: "everywhere I need to go" },
-            { t: 156, l: "in the morning let it bloom" },
-            { t: 182, l: "let it bloom for us tonight" },
+            { t: 0, l: "in the morning light you bloom" }, { t: 26, l: "like the flowers after rain" },
+            { t: 52, l: "can't you see I'm falling too" }, { t: 78, l: "softly calling out your name" },
+            { t: 104, l: "I'm caught beneath your glow" }, { t: 130, l: "everywhere I need to go" },
+            { t: 156, l: "in the morning let it bloom" }, { t: 182, l: "let it bloom for us tonight" },
             { t: 208, l: "can't you feel it in the air" },
           ],
         },
         {
-          title: "Golden Hour",
-          artist: "JVKE",
-          duration: 209,
+          title: "Golden Hour", artist: "JVKE", duration: 209,
           color: "linear-gradient(135deg,#f0d87a,#c8a23a)",
           lyrics: [
-            { t: 0, l: "I was running through the roses" },
-            { t: 18, l: "thinking 'bout what I said to you" },
-            { t: 36, l: "chasing golden colors" },
-            { t: 54, l: "all I had to do was find you" },
-            { t: 72, l: "golden hour, I'm in your arms" },
-            { t: 90, l: "golden hour, safe from harm" },
-            { t: 108, l: "it's the golden hour with you" },
-            { t: 126, l: "you're the reason that I smile" },
-            { t: 144, l: "golden hour, stay awhile" },
-            { t: 162, l: "it's the golden hour with you" },
-            { t: 180, l: "woo-oh, woo-oh" },
-            { t: 198, l: "golden hour..." },
+            { t: 0, l: "I was running through the roses" }, { t: 18, l: "thinking 'bout what I said to you" },
+            { t: 36, l: "chasing golden colors" }, { t: 54, l: "all I had to do was find you" },
+            { t: 72, l: "golden hour, I'm in your arms" }, { t: 90, l: "golden hour, safe from harm" },
+            { t: 108, l: "it's the golden hour with you" }, { t: 126, l: "you're the reason that I smile" },
+            { t: 144, l: "golden hour, stay awhile" }, { t: 162, l: "it's the golden hour with you" },
+            { t: 180, l: "woo-oh, woo-oh" }, { t: 198, l: "golden hour..." },
           ],
         },
       ];
-      let songIdx = 0,
-        elapsed = 0,
-        playing = false,
-        ticker = null;
+
+      let songIdx = 0, elapsed = 0, playing = false, ticker = null;
       const titleEl = document.getElementById("musicTitle"),
-        artistEl = document.getElementById("musicArtist"),
-        fillEl = document.getElementById("musicFill"),
-        dotEl = document.getElementById("musicDot"),
-        currEl = document.getElementById("musicCurrent"),
-        durEl = document.getElementById("musicDuration"),
-        playBtn = document.getElementById("playBtn"),
-        artEl = document.getElementById("musicArt"),
-        playIcon = document.getElementById("playIcon"),
-        pauseIcon = document.getElementById("pauseIcon");
-      const fmt = (s) =>
-        `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+            artistEl = document.getElementById("musicArtist"),
+            fillEl = document.getElementById("musicFill"),
+            dotEl = document.getElementById("musicDot"),
+            currEl = document.getElementById("musicCurrent"),
+            durEl = document.getElementById("musicDuration"),
+            playBtn = document.getElementById("playBtn"),
+            artEl = document.getElementById("musicArt"),
+            playIcon = document.getElementById("playIcon"),
+            pauseIcon = document.getElementById("pauseIcon");
+      const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
       function renderSong() {
         const s = songs[songIdx];
         titleEl.textContent = s.title;
@@ -485,6 +583,7 @@
         elapsed = 0;
         updateProgress();
       }
+
       const lyricPrevEl = document.getElementById("lyricPrev");
       const lyricCurrEl = document.getElementById("lyricCurr");
       const lyricNextEl = document.getElementById("lyricNext");
@@ -496,10 +595,7 @@
         const lyr = songs[songIdx].lyrics;
         let ci = 0;
         for (let i = lyr.length - 1; i >= 0; i--) {
-          if (elapsed >= lyr[i].t) {
-            ci = i;
-            break;
-          }
+          if (elapsed >= lyr[i].t) { ci = i; break; }
         }
         lyricPrevEl.textContent = ci > 0 ? lyr[ci - 1].l : "";
         lyricCurrEl.textContent = lyr[ci].l;
@@ -513,35 +609,34 @@
         currEl.textContent = fmt(elapsed);
         if (karaokeOn) updateLyrics();
       }
+
       function setPlaying(state) {
         playing = state;
         playIcon.style.display = playing ? "none" : "block";
         pauseIcon.style.display = playing ? "block" : "none";
       }
+
       function togglePlay() {
         setPlaying(!playing);
         if (playing) {
           ticker = setInterval(() => {
             elapsed++;
-            if (elapsed >= songs[songIdx].duration) {
-              nextSong();
-              return;
-            }
+            if (elapsed >= songs[songIdx].duration) { nextSong(); return; }
             updateProgress();
           }, 1000);
         } else {
           clearInterval(ticker);
         }
       }
+
       function nextSong() {
-        clearInterval(ticker);
-        setPlaying(false);
+        clearInterval(ticker); setPlaying(false);
         songIdx = (songIdx + 1) % songs.length;
         renderSong();
       }
+
       function prevSong() {
-        clearInterval(ticker);
-        setPlaying(false);
+        clearInterval(ticker); setPlaying(false);
         songIdx = (songIdx - 1 + songs.length) % songs.length;
         renderSong();
       }
@@ -559,12 +654,13 @@
       document.getElementById("prevBtn").addEventListener("click", prevSong);
       renderSong();
 
-      /* ── Typewriter ── */
+      /* ── Typewriter (main heading after loader) ── */
       const mainSpan = document.getElementById("typedMain"),
-        smartSpan = document.getElementById("typedSmart"),
-        midSpan = document.getElementById("typedMid"),
-        eraSpan = document.getElementById("typedEra"),
-        cursor = document.getElementById("typeCursor");
+            smartSpan = document.getElementById("typedSmart"),
+            midSpan = document.getElementById("typedMid"),
+            eraSpan = document.getElementById("typedEra"),
+            cursor = document.getElementById("typeCursor");
+
       function type(text, el, onDone) {
         let i = 0;
         const tick = () => {
@@ -577,6 +673,7 @@
         };
         tick();
       }
+
       function startTyping() {
         type("your ", mainSpan, () => {
           type("smart", smartSpan, () => {
@@ -590,12 +687,14 @@
       }
 
       /* ── Loading sequence ── */
-      setTimeout(() => document.body.classList.add("water-on"), 900);
-      setTimeout(() => document.body.classList.add("widgets-on"), 2200);
+      // water-on is triggered by the loader script when "loading your customizations" starts
+      // widgets-on and ui-on fire after the loader has faded out (~5s) 
+      const LOAD_OFFSET = 5000;
+      setTimeout(() => document.body.classList.add("widgets-on"), LOAD_OFFSET);
       setTimeout(() => {
         document.body.classList.add("ui-on");
         startTyping();
-      }, 2900);
+      }, LOAD_OFFSET + 700);
     </script>
 
     <script>
@@ -603,7 +702,7 @@
       const flowWrap = document.getElementById("flowTubeWrap");
       const flowTube = document.getElementById("flowTube");
       const flowFill = document.getElementById("flowFill");
-      const flowVal = document.getElementById("flowVal");
+      const flowVal  = document.getElementById("flowVal");
       let flowDragging = false;
 
       function setFlow(pct) {
@@ -615,88 +714,51 @@
           flowVal.classList.remove("bouncing");
           void flowVal.offsetWidth;
           flowVal.classList.add("bouncing");
-          flowVal.addEventListener(
-            "animationend",
-            () => flowVal.classList.remove("bouncing"),
-            { once: true },
-          );
+          flowVal.addEventListener("animationend", () => flowVal.classList.remove("bouncing"), { once: true });
         }
-        document
-          .querySelectorAll(".drop")
-          .forEach(
-            (d) =>
-              (d.style.animationDuration =
-                (d.dataset.dur * (1.5 - pct / 100)).toFixed(2) + "s"),
-          );
+        document.querySelectorAll(".drop").forEach(
+          (d) => (d.style.animationDuration = (d.dataset.dur * (1.5 - pct / 100)).toFixed(2) + "s")
+        );
       }
+
       function flowFromX(clientX) {
         const r = flowTube.getBoundingClientRect();
         return ((clientX - r.left) / r.width) * 100;
       }
-      flowWrap.addEventListener("mousedown", (e) => {
-        flowDragging = true;
-        setFlow(flowFromX(e.clientX));
-      });
-      document.addEventListener("mousemove", (e) => {
-        if (flowDragging) setFlow(flowFromX(e.clientX));
-      });
+
+      flowWrap.addEventListener("mousedown", (e) => { flowDragging = true; setFlow(flowFromX(e.clientX)); });
+      document.addEventListener("mousemove", (e) => { if (flowDragging) setFlow(flowFromX(e.clientX)); });
       document.addEventListener("mouseup", () => (flowDragging = false));
-      flowWrap.addEventListener(
-        "touchstart",
-        (e) => {
-          flowDragging = true;
-          setFlow(flowFromX(e.touches[0].clientX));
-        },
-        { passive: true },
-      );
-      document.addEventListener(
-        "touchmove",
-        (e) => {
-          if (flowDragging) setFlow(flowFromX(e.touches[0].clientX));
-        },
-        { passive: true },
-      );
+      flowWrap.addEventListener("touchstart", (e) => { flowDragging = true; setFlow(flowFromX(e.touches[0].clientX)); }, { passive: true });
+      document.addEventListener("touchmove", (e) => { if (flowDragging) setFlow(flowFromX(e.touches[0].clientX)); }, { passive: true });
       document.addEventListener("touchend", () => (flowDragging = false));
       setFlow(50);
 
       /* ── Color Wheel ── */
       function hslToRgb(h, s, l) {
         const a = s * Math.min(l, 1 - l);
-        const f = (n) => {
-          const k = (n + h / 30) % 12;
-          return l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
-        };
-        return [
-          Math.round(f(0) * 255),
-          Math.round(f(8) * 255),
-          Math.round(f(4) * 255),
-        ];
+        const f = (n) => { const k = (n + h / 30) % 12; return l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1); };
+        return [Math.round(f(0) * 255), Math.round(f(8) * 255), Math.round(f(4) * 255)];
       }
 
       const cwCanvas = document.getElementById("colorWheel");
       const cwCtx = cwCanvas.getContext("2d");
       const cwSize = cwCanvas.width;
-      const cwCx = cwSize / 2,
-        cwCy = cwSize / 2,
-        cwR = cwSize / 2 - 1;
+      const cwCx = cwSize / 2, cwCy = cwSize / 2, cwR = cwSize / 2 - 1;
 
       (function drawWheel() {
         const img = cwCtx.createImageData(cwSize, cwSize);
         for (let y = 0; y < cwSize; y++) {
           for (let x = 0; x < cwSize; x++) {
-            const dx = x - cwCx,
-              dy = y - cwCy;
+            const dx = x - cwCx, dy = y - cwCy;
             const dist = Math.sqrt(dx * dx + dy * dy);
             if (dist <= cwR) {
               const hue = ((Math.atan2(dy, dx) * 180) / Math.PI + 360) % 360;
               const sat = dist / cwR;
               const [r, g, b] = hslToRgb(hue, sat, 0.5);
               const i = (y * cwSize + x) * 4;
-              img.data[i] = r;
-              img.data[i + 1] = g;
-              img.data[i + 2] = b;
-              img.data[i + 3] =
-                dist > cwR - 1 ? Math.round((cwR - dist) * 255) : 255;
+              img.data[i] = r; img.data[i + 1] = g; img.data[i + 2] = b;
+              img.data[i + 3] = dist > cwR - 1 ? Math.round((cwR - dist) * 255) : 255;
             }
           }
         }
@@ -709,66 +771,32 @@
       const lightsSwatch = document.getElementById("lightsSwatch");
       const lightsName = document.getElementById("lightsName");
       const overlay = document.getElementById("colorModalOverlay");
-      let cwDragging = false;
-      let pickedHex = null;
+      let cwDragging = false, pickedHex = null;
 
       function pickColor(clientX, clientY) {
         const rect = cwCanvas.getBoundingClientRect();
-        const scaleX = cwSize / rect.width,
-          scaleY = cwSize / rect.height;
+        const scaleX = cwSize / rect.width, scaleY = cwSize / rect.height;
         const cx = (clientX - rect.left) * scaleX;
         const cy = (clientY - rect.top) * scaleY;
-        const dx = cx - cwCx,
-          dy = cy - cwCy;
+        const dx = cx - cwCx, dy = cy - cwCy;
         if (Math.sqrt(dx * dx + dy * dy) > cwR) return;
-
         colorDot.style.left = clientX - rect.left + "px";
         colorDot.style.top = clientY - rect.top + "px";
         colorDot.style.display = "block";
-
-        const px = cwCtx.getImageData(
-          Math.round(cx),
-          Math.round(cy),
-          1,
-          1,
-        ).data;
-        pickedHex =
-          "#" +
-          [px[0], px[1], px[2]]
-            .map((v) => v.toString(16).padStart(2, "0"))
-            .join("");
+        const px = cwCtx.getImageData(Math.round(cx), Math.round(cy), 1, 1).data;
+        pickedHex = "#" + [px[0], px[1], px[2]].map((v) => v.toString(16).padStart(2, "0")).join("");
         colorSwatch.style.background = pickedHex;
         colorLabel.textContent = pickedHex.toUpperCase();
       }
 
-      cwCanvas.addEventListener("mousedown", (e) => {
-        cwDragging = true;
-        pickColor(e.clientX, e.clientY);
-      });
-      document.addEventListener("mousemove", (e) => {
-        if (cwDragging) pickColor(e.clientX, e.clientY);
-      });
+      cwCanvas.addEventListener("mousedown", (e) => { cwDragging = true; pickColor(e.clientX, e.clientY); });
+      document.addEventListener("mousemove", (e) => { if (cwDragging) pickColor(e.clientX, e.clientY); });
       document.addEventListener("mouseup", () => (cwDragging = false));
-      cwCanvas.addEventListener(
-        "touchstart",
-        (e) => {
-          cwDragging = true;
-          pickColor(e.touches[0].clientX, e.touches[0].clientY);
-        },
-        { passive: true },
-      );
-      document.addEventListener(
-        "touchmove",
-        (e) => {
-          if (cwDragging) pickColor(e.touches[0].clientX, e.touches[0].clientY);
-        },
-        { passive: true },
-      );
+      cwCanvas.addEventListener("touchstart", (e) => { cwDragging = true; pickColor(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      document.addEventListener("touchmove", (e) => { if (cwDragging) pickColor(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
       document.addEventListener("touchend", () => (cwDragging = false));
 
-      document.getElementById("lightsBtn").addEventListener("click", () => {
-        overlay.classList.add("open");
-      });
+      document.getElementById("lightsBtn").addEventListener("click", () => { overlay.classList.add("open"); });
       document.getElementById("colorDoneBtn").addEventListener("click", () => {
         overlay.classList.remove("open");
         if (pickedHex) {
@@ -776,22 +804,19 @@
           lightsName.textContent = pickedHex.toUpperCase();
         }
       });
-      overlay.addEventListener("click", (e) => {
-        if (e.target === overlay) overlay.classList.remove("open");
-      });
+      overlay.addEventListener("click", (e) => { if (e.target === overlay) overlay.classList.remove("open"); });
 
       /* ── Weather recommendation ── */
       const outsideTemp = 24;
       const recEl = document.getElementById("weatherRec");
       if (outsideTemp >= 22) {
-        recEl.textContent =
-          "It's warm out so a cool shower is recommended today.";
+        recEl.textContent = "It's warm out so a cool shower is recommended today.";
         recEl.className = "weather-rec rec-cool";
       } else if (outsideTemp <= 14) {
         recEl.textContent = "Cold day ahead so a warm shower is recommended.";
         recEl.className = "weather-rec rec-warm";
       } else {
-        recEl.textContent = "Mild day som any shower temp works for you.";
+        recEl.textContent = "Mild day so any shower temp works for you.";
         recEl.className = "weather-rec rec-mild";
       }
     </script>

@@ -1043,3 +1043,89 @@ body.water-on .steam-wrap { opacity: 1; }
   }
 
 }
+/* ── Loading Screen ── */
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background-image: url("showertiles.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transition: opacity 0.9s ease;
+}
+
+.loading-screen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loading-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.loading-status {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.loading-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    animation: dotPulse 1.4s ease-in-out infinite;
+}
+
+.loading-dot:nth-child(2) { animation-delay: 0.2s; }
+.loading-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dotPulse {
+    0%, 80%, 100% { background: rgba(255,255,255,0.3); transform: scale(1); }
+    40%            { background: rgba(255,255,255,0.95); transform: scale(1.3); }
+}
+
+.loading-heading {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    font-weight: 700;
+    font-style: italic;
+    color: #fff;
+    letter-spacing: 0.02em;
+    line-height: 0.95;
+    text-align: center;
+    text-shadow: 0 2px 16px rgba(0,0,0,0.35);
+    min-height: 1em;
+}
+
+.loading-line .era-word {
+    color: #cde3b5;
+}
+
+.loading-sub {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+    text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+    min-height: 1.4em;
+    transition: opacity 0.3s ease;
+}
+
+.loading-type-cursor {
+    display: inline;
+    color: #fff;
+    font-weight: 300;
+    animation: blink 0.6s step-end infinite;
+}
