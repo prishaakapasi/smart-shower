@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Shower</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;400;600;700&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="heading-clip">
+      <h1 class="main-heading">
+        <span id="typedMain"></span
+        ><span class="era-word" id="typedSmart"></span
+        ><span id="typedMid"></span><span class="era-word" id="typedEra"></span
+        ><span class="type-cursor" id="typeCursor">|</span>
+      </h1>
+    </div>
+    <div class="thermo-panel">
+      <p class="thermo-heading">Adjust Temperature</p>
+
+      <div class="thermo-main-area">
+        <div class="thermometer-container" id="thermoContainer">
+          <div class="thermo-tube-clip">
+            <div class="thermo-tube-fill" id="thermoFill"></div>
+          </div>
+          <div class="thermo-bulb-fill"></div>
+          <img
+            src="thermometer.png"
+            class="thermometer-img"
+            alt="Thermometer"
+            draggable="false"
+          />
+          <div class="thermo-labels-col">
+            <div class="thermo-label-item" style="bottom: calc(2% + 365px)">
+              <span class="label-temp warm">45°</span>
+            </div>
+            <div class="thermo-label-item" style="bottom: calc(2% + 300px)">
+              <span class="label-temp warm">40°</span>
+            </div>
+            <div class="thermo-label-item" style="bottom: calc(2% + 235px)">
+              <span class="label-temp comfort">35°</span>
+            </div>
+            <div class="thermo-label-item" style="bottom: calc(2% + 170px)">
+              <span class="label-temp cool">30°</span>
+            </div>
+            <div class="thermo-label-item" style="bottom: calc(2% + 105px)">
+              <span class="label-temp cold">25°</span>
+            </div>
+            <div class="thermo-label-item" style="bottom: calc(2% + 40px)">
+              <span class="label-temp cold">20°</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="thermo-readout">
+        <div class="temp-big"><span id="currentTemp">33</span>°C</div>
+        <div class="temp-zone" id="tempZone">Cool</div>
+      </div>
+
+      <button class="snap-btn" id="snapBtn">
+        Set to Recommended &nbsp;38°C
+      </button>
+    </div>
+
+    <!-- Showerhead -->
+    <div class="shower-wrap">
+      <img
+        src="shower-head.png"
+        class="shower-img"
+        alt="Showerhead"
+        draggable="false"
+      />
+      <div class="shower-drops" id="showerDrops"></div>
+    </div>
+
+    <!-- Weather widget -->
+    <div class="widget weather-widget">
+      <p class="widget-label">San Francisco</p>
+      <div class="weather-main">
+        <span class="weather-temp">24°</span>
+        <div class="weather-right">
+          <span class="weather-cond">Sunny</span>
+          <span class="weather-feels">Feels like 22°</span>
+        </div>
+      </div>
+      <div class="weather-stats">
+        <div class="w-stat">
+          <span class="w-stat-val">27°</span
+          ><span class="w-stat-lbl">High</span>
+        </div>
+        <div class="w-divider"></div>
+        <div class="w-stat">
+          <span class="w-stat-val">18°</span><span class="w-stat-lbl">Low</span>
+        </div>
+        <div class="w-divider"></div>
+        <div class="w-stat">
+          <span class="w-stat-val">62%</span
+          ><span class="w-stat-lbl">Humidity</span>
+        </div>
+      </div>
+      <div class="weather-rec" id="weatherRec"></div>
+    </div>
+
+    <!-- Music widget (horizontal bar) -->
+     
+    <div class="widget music-widget" id="musicWidget">
+      <div class="music-bar">
+        <div class="music-art" id="musicArt"></div>
+        <div class="music-center">
+          <div class="music-info">
+            <p class="music-title" id="musicTitle">Weightless</p>
+            <p class="music-artist" id="musicArtist">Marconi Union</p>
+          </div>
+          <div class="music-progress-wrap">
+            <div class="music-progress-bar">
+              <div class="music-progress-fill" id="musicFill"></div>
+              <div class="music-progress-dot" id="musicDot"></div>
+            </div>
+            <div class="music-time">
+              <span id="musicCurrent">0:00</span>
+              <span id="musicDuration">8:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="music-controls">
+          <button class="music-btn" id="prevBtn">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+              <rect x="0" y="1" width="3" height="16" rx="1.5" />
+              <polygon points="17,1 6,9 17,17" />
+            </svg>
+          </button>
+          <button class="music-btn music-play" id="playBtn">
+            <svg
+              id="playIcon"
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="currentColor"
+            >
+              <polygon points="2,0 14,7 2,14" />
+            </svg>
+            <svg
+              id="pauseIcon"
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="currentColor"
+              style="display: none"
+            >
+              <rect x="1" y="0" width="4" height="14" rx="1.5" />
+              <rect x="9" y="0" width="4" height="14" rx="1.5" />
+            </svg>
+          </button>
+          <button class="music-btn" id="nextBtn">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+              <rect x="15" y="1" width="3" height="16" rx="1.5" />
+              <polygon points="1,1 12,9 1,17" />
+            </svg>
+          </button>
+        </div>
+        <div class="karaoke-toggle-row">
+          <span class="karaoke-toggle-label">Karaoke</span>
+          <button
+            class="toggle-switch"
+            id="karaokeBtn"
+            role="switch"
+            aria-checked="false"
+          >
+            <span class="toggle-knob"></span>
+          </button>
+        </div>
+      </div>
+      <div class="lyrics-panel" id="lyricsPanel">
+        <p class="lyric-line lyric-prev" id="lyricPrev"></p>
+        <p class="lyric-line lyric-curr" id="lyricCurr"></p>
+        <p class="lyric-line lyric-next" id="lyricNext"></p>
+      </div>
+    </div>
+
+    <!-- Shower Thoughts widget -->
+    <div class="widget thoughts-widget">
+      <p class="widget-label">Shower Thoughts</p>
+      <div class="thoughts-empty">
+        <svg
+          width="32"
+          height="32"
+          viewBox="0 0 32 32"
+          fill="none"
+          class="thoughts-mic-icon"
+        >
+          <circle cx="16" cy="13" r="5" stroke="#fff" stroke-width="1.5" />
+          <path
+            d="M7 15C7 15 7 23 16 23C25 23 25 15 25 15"
+            stroke="#fff"
+            stroke-width="1.5"
+            fill="none"
+            stroke-linecap="round"
+          />
+          <line
+            x1="16"
+            y1="23"
+            x2="16"
+            y2="28"
+            stroke="#fff"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+          <line
+            x1="11"
+            y1="28"
+            x2="21"
+            y2="28"
+            stroke="#fff"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+        </svg>
+        <p class="thoughts-empty-title">No thoughts yet</p>
+        <p class="thoughts-empty-hint">
+          Say
+          <span class="thoughts-trigger"
+            >"Hey Shower,<br />record this thought"</span
+          >
+          to save your first one.
+        </p>
+      </div>
+    </div>
+
+    <!-- Water flow adjuster -->
+    <div class="flow-control">
+      <p class="flow-label">Water Flow</p>
+      <div class="flow-tube-wrap" id="flowTubeWrap">
+        <div class="flow-tube" id="flowTube">
+          <div class="flow-tube-fill" id="flowFill"></div>
+        </div>
+        <div class="flow-h-labels">
+          <span class="flow-side-lbl">Low</span>
+          <span class="flow-side-lbl">High</span>
+        </div>
+      </div>
+      <div class="flow-readout" id="flowVal">Med</div>
+    </div>
+
+    <!-- Shower lights -->
+    <div class="bottom-panel lights-panel">
+      <p class="panel-label">Shower Lights</p>
+      <div class="lights-row">
+        <div class="lights-swatch" id="lightsSwatch"></div>
+        <div class="lights-detail">
+          <span class="lights-name" id="lightsName">Off</span>
+          <button class="lights-btn" id="lightsBtn">Select color</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Color wheel modal -->
+    <div class="color-modal-overlay" id="colorModalOverlay">
+      <div class="color-modal">
+        <p class="color-modal-label">Shower Lights</p>
+        <div class="color-wheel-wrap" id="colorWheelWrap">
+          <canvas id="colorWheel" width="220" height="220"></canvas>
+          <div class="color-dot" id="colorDot"></div>
+        </div>
+        <div class="color-modal-footer">
+          <div class="color-modal-swatch" id="colorSwatch"></div>
+          <span class="color-modal-hex" id="colorLabel"
+            >Touch wheel to pick</span
+          >
+        </div>
+        <button class="color-done-btn" id="colorDoneBtn">Done</button>
+      </div>
+    </div>
+
+    <!-- Steam/fog -->
+    <div class="steam-wrap">
+      <div class="steam s1"></div>
+      <div class="steam s2"></div>
+      <div class="steam s3"></div>
+      <div class="steam s4"></div>
+      <div class="steam s5"></div>
+    </div>
+
+    <script>
+      const container = document.getElementById("thermoContainer");
+      const fill = document.getElementById("thermoFill");
+      const tempEl = document.getElementById("currentTemp");
+      const zoneEl = document.getElementById("tempZone");
+      const snapBtn = document.getElementById("snapBtn");
+
+      const MIN = 20,
+        MAX = 45,
+        REC = 38;
+
+      let isDragging = false;
+      let fillPct = 52;
+
+      const ZONES = [
+        { max: 28, label: "Too Cold", color: "#5b9bd5" },
+        { max: 34, label: "Cool", color: "#7ebfdb" },
+        { max: 41, label: "Comfortable", color: "#6dbf84" },
+        { max: 43, label: "Warm", color: "#e6a832" },
+        { max: Infinity, label: "Too Hot", color: "#e05c3a" },
+      ];
+
+      function pctToTemp(p) {
+        return MIN + (p / 100) * (MAX - MIN);
+      }
+      function tempToPct(t) {
+        return ((t - MIN) / (MAX - MIN)) * 100;
+      }
+      function getZone(t) {
+        return ZONES.find((z) => t < z.max);
+      }
+
+      function setFill(pct, animate) {
+        fillPct = Math.max(0, Math.min(100, pct));
+        fill.style.transition = animate
+          ? "height 0.5s cubic-bezier(0.4,0,0.2,1)"
+          : "height 0.05s linear";
+        fill.style.height = fillPct + "%";
+
+        const temp = Math.round(pctToTemp(fillPct));
+        const zone = getZone(temp);
+        tempEl.textContent = temp;
+        zoneEl.textContent = zone.label;
+      }
+
+      function pctFromY(clientY) {
+        const r = container.getBoundingClientRect();
+        const top = r.top + r.height * 0.03;
+        const bottom = r.top + r.height * 0.855;
+        const h = bottom - top;
+        return ((bottom - clientY) / h) * 100;
+      }
+
+      container.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        setFill(pctFromY(e.clientY));
+      });
+      document.addEventListener("mousemove", (e) => {
+        if (isDragging) setFill(pctFromY(e.clientY));
+      });
+      document.addEventListener("mouseup", () => (isDragging = false));
+
+      container.addEventListener(
+        "touchstart",
+        (e) => {
+          isDragging = true;
+          setFill(pctFromY(e.touches[0].clientY));
+        },
+        { passive: true },
+      );
+      document.addEventListener(
+        "touchmove",
+        (e) => {
+          if (isDragging) setFill(pctFromY(e.touches[0].clientY));
+        },
+        { passive: true },
+      );
+      document.addEventListener("touchend", () => (isDragging = false));
+
+      snapBtn.addEventListener("click", () => setFill(tempToPct(REC), true));
+
+      setFill(fillPct);
+    </script>
+
+    <script>
+      /* ── Water drops ── */
+      const dropsEl = document.getElementById("showerDrops");
+      for (let i = 0; i < 50; i++) {
+        const d = document.createElement("div");
+        d.className = "drop";
+        const dur = 0.6 + Math.random() * 0.85;
+        d.dataset.dur = dur;
+        d.style.cssText = `left:${10 + Math.random() * 80}%;height:${7 + Math.random() * 10}px;width:${1 + Math.random()}px;animation-duration:${dur}s;animation-delay:${-(Math.random() * 2.8)}s;opacity:${0.4 + Math.random() * 0.4};`;
+        dropsEl.appendChild(d);
+      }
+
+      /* ── Music ── */
+      const songs = [
+        {
+          title: "Weightless",
+          artist: "Marconi Union",
+          duration: 480,
+          color: "linear-gradient(135deg,#6b8f71,#3d5a45)",
+          lyrics: [
+            { t: 0, l: "♪" },
+            { t: 25, l: "a stillness fills the air" },
+            { t: 55, l: "weightless, floating by" },
+            { t: 85, l: "let the tension fade away" },
+            { t: 115, l: "breathe in, breathe out" },
+            { t: 150, l: "nothing holds you here" },
+            { t: 185, l: "drift into the quiet" },
+            { t: 225, l: "let the world dissolve" },
+            { t: 265, l: "weightless, weightless..." },
+            { t: 310, l: "in this moment, nothing matters" },
+            { t: 370, l: "just the sound, the warmth" },
+            { t: 430, l: "floating home at last" },
+            { t: 460, l: "♪" },
+          ],
+        },
+        {
+          title: "Sunset Lover",
+          artist: "Petit Biscuit",
+          duration: 236,
+          color: "linear-gradient(135deg,#e8a87c,#c0634a)",
+          lyrics: [
+            { t: 0, l: "chasing golden hours" },
+            { t: 22, l: "beneath the fading sun" },
+            { t: 44, l: "your silhouette is all I need" },
+            { t: 68, l: "sunset lover, come undone" },
+            { t: 92, l: "the colors fade so slowly" },
+            { t: 116, l: "we stay until they're gone" },
+            { t: 140, l: "sunset lover, stay with me" },
+            { t: 165, l: "until the night rolls on" },
+            { t: 190, l: "drifting with the tide" },
+            { t: 215, l: "nowhere left to hide" },
+          ],
+        },
+        {
+          title: "Bloom",
+          artist: "The Paper Kites",
+          duration: 218,
+          color: "linear-gradient(135deg,#8fb3d9,#4a78a8)",
+          lyrics: [
+            { t: 0, l: "in the morning light you bloom" },
+            { t: 26, l: "like the flowers after rain" },
+            { t: 52, l: "can't you see I'm falling too" },
+            { t: 78, l: "softly calling out your name" },
+            { t: 104, l: "I'm caught beneath your glow" },
+            { t: 130, l: "everywhere I need to go" },
+            { t: 156, l: "in the morning let it bloom" },
+            { t: 182, l: "let it bloom for us tonight" },
+            { t: 208, l: "can't you feel it in the air" },
+          ],
+        },
+        {
+          title: "Golden Hour",
+          artist: "JVKE",
+          duration: 209,
+          color: "linear-gradient(135deg,#f0d87a,#c8a23a)",
+          lyrics: [
+            { t: 0, l: "I was running through the roses" },
+            { t: 18, l: "thinking 'bout what I said to you" },
+            { t: 36, l: "chasing golden colors" },
+            { t: 54, l: "all I had to do was find you" },
+            { t: 72, l: "golden hour, I'm in your arms" },
+            { t: 90, l: "golden hour, safe from harm" },
+            { t: 108, l: "it's the golden hour with you" },
+            { t: 126, l: "you're the reason that I smile" },
+            { t: 144, l: "golden hour, stay awhile" },
+            { t: 162, l: "it's the golden hour with you" },
+            { t: 180, l: "woo-oh, woo-oh" },
+            { t: 198, l: "golden hour..." },
+          ],
+        },
+      ];
+      let songIdx = 0,
+        elapsed = 0,
+        playing = false,
+        ticker = null;
+      const titleEl = document.getElementById("musicTitle"),
+        artistEl = document.getElementById("musicArtist"),
+        fillEl = document.getElementById("musicFill"),
+        dotEl = document.getElementById("musicDot"),
+        currEl = document.getElementById("musicCurrent"),
+        durEl = document.getElementById("musicDuration"),
+        playBtn = document.getElementById("playBtn"),
+        artEl = document.getElementById("musicArt"),
+        playIcon = document.getElementById("playIcon"),
+        pauseIcon = document.getElementById("pauseIcon");
+      const fmt = (s) =>
+        `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      function renderSong() {
+        const s = songs[songIdx];
+        titleEl.textContent = s.title;
+        artistEl.textContent = s.artist;
+        durEl.textContent = fmt(s.duration);
+        artEl.style.background = s.color;
+        elapsed = 0;
+        updateProgress();
+      }
+      const lyricPrevEl = document.getElementById("lyricPrev");
+      const lyricCurrEl = document.getElementById("lyricCurr");
+      const lyricNextEl = document.getElementById("lyricNext");
+      const lyricsPanel = document.getElementById("lyricsPanel");
+      const karaokeBtn = document.getElementById("karaokeBtn");
+      let karaokeOn = false;
+
+      function updateLyrics() {
+        const lyr = songs[songIdx].lyrics;
+        let ci = 0;
+        for (let i = lyr.length - 1; i >= 0; i--) {
+          if (elapsed >= lyr[i].t) {
+            ci = i;
+            break;
+          }
+        }
+        lyricPrevEl.textContent = ci > 0 ? lyr[ci - 1].l : "";
+        lyricCurrEl.textContent = lyr[ci].l;
+        lyricNextEl.textContent = ci < lyr.length - 1 ? lyr[ci + 1].l : "";
+      }
+
+      function updateProgress() {
+        const pct = (elapsed / songs[songIdx].duration) * 100;
+        fillEl.style.width = pct + "%";
+        dotEl.style.left = pct + "%";
+        currEl.textContent = fmt(elapsed);
+        if (karaokeOn) updateLyrics();
+      }
+      function setPlaying(state) {
+        playing = state;
+        playIcon.style.display = playing ? "none" : "block";
+        pauseIcon.style.display = playing ? "block" : "none";
+      }
+      function togglePlay() {
+        setPlaying(!playing);
+        if (playing) {
+          ticker = setInterval(() => {
+            elapsed++;
+            if (elapsed >= songs[songIdx].duration) {
+              nextSong();
+              return;
+            }
+            updateProgress();
+          }, 1000);
+        } else {
+          clearInterval(ticker);
+        }
+      }
+      function nextSong() {
+        clearInterval(ticker);
+        setPlaying(false);
+        songIdx = (songIdx + 1) % songs.length;
+        renderSong();
+      }
+      function prevSong() {
+        clearInterval(ticker);
+        setPlaying(false);
+        songIdx = (songIdx - 1 + songs.length) % songs.length;
+        renderSong();
+      }
+
+      karaokeBtn.addEventListener("click", () => {
+        karaokeOn = !karaokeOn;
+        karaokeBtn.classList.toggle("active", karaokeOn);
+        karaokeBtn.setAttribute("aria-checked", karaokeOn);
+        lyricsPanel.classList.toggle("lyrics-open", karaokeOn);
+        if (karaokeOn) updateLyrics();
+      });
+
+      playBtn.addEventListener("click", togglePlay);
+      document.getElementById("nextBtn").addEventListener("click", nextSong);
+      document.getElementById("prevBtn").addEventListener("click", prevSong);
+      renderSong();
+
+      /* ── Typewriter ── */
+      const mainSpan = document.getElementById("typedMain"),
+        smartSpan = document.getElementById("typedSmart"),
+        midSpan = document.getElementById("typedMid"),
+        eraSpan = document.getElementById("typedEra"),
+        cursor = document.getElementById("typeCursor");
+      function type(text, el, onDone) {
+        let i = 0;
+        const tick = () => {
+          if (i < text.length) {
+            el.textContent += text[i++];
+            setTimeout(tick, 150);
+          } else {
+            onDone && onDone();
+          }
+        };
+        tick();
+      }
+      function startTyping() {
+        type("your ", mainSpan, () => {
+          type("smart", smartSpan, () => {
+            type(" shower ", midSpan, () => {
+              type("era", eraSpan, () => {
+                setTimeout(() => (cursor.style.display = "none"), 30000);
+              });
+            });
+          });
+        });
+      }
+
+      /* ── Loading sequence ── */
+      setTimeout(() => document.body.classList.add("water-on"), 900);
+      setTimeout(() => document.body.classList.add("widgets-on"), 2200);
+      setTimeout(() => {
+        document.body.classList.add("ui-on");
+        startTyping();
+      }, 2900);
+    </script>
+
+    <script>
+      /* ── Water Flow (horizontal tube) ── */
+      const flowWrap = document.getElementById("flowTubeWrap");
+      const flowTube = document.getElementById("flowTube");
+      const flowFill = document.getElementById("flowFill");
+      const flowVal = document.getElementById("flowVal");
+      let flowDragging = false;
+
+      function setFlow(pct) {
+        pct = Math.max(0, Math.min(100, pct));
+        flowFill.style.width = pct + "%";
+        const label = pct < 33 ? "Low" : pct < 66 ? "Med" : "High";
+        if (flowVal.textContent !== label) {
+          flowVal.textContent = label;
+          flowVal.classList.remove("bouncing");
+          void flowVal.offsetWidth;
+          flowVal.classList.add("bouncing");
+          flowVal.addEventListener(
+            "animationend",
+            () => flowVal.classList.remove("bouncing"),
+            { once: true },
+          );
+        }
+        document
+          .querySelectorAll(".drop")
+          .forEach(
+            (d) =>
+              (d.style.animationDuration =
+                (d.dataset.dur * (1.5 - pct / 100)).toFixed(2) + "s"),
+          );
+      }
+      function flowFromX(clientX) {
+        const r = flowTube.getBoundingClientRect();
+        return ((clientX - r.left) / r.width) * 100;
+      }
+      flowWrap.addEventListener("mousedown", (e) => {
+        flowDragging = true;
+        setFlow(flowFromX(e.clientX));
+      });
+      document.addEventListener("mousemove", (e) => {
+        if (flowDragging) setFlow(flowFromX(e.clientX));
+      });
+      document.addEventListener("mouseup", () => (flowDragging = false));
+      flowWrap.addEventListener(
+        "touchstart",
+        (e) => {
+          flowDragging = true;
+          setFlow(flowFromX(e.touches[0].clientX));
+        },
+        { passive: true },
+      );
+      document.addEventListener(
+        "touchmove",
+        (e) => {
+          if (flowDragging) setFlow(flowFromX(e.touches[0].clientX));
+        },
+        { passive: true },
+      );
+      document.addEventListener("touchend", () => (flowDragging = false));
+      setFlow(50);
+
+      /* ── Color Wheel ── */
+      function hslToRgb(h, s, l) {
+        const a = s * Math.min(l, 1 - l);
+        const f = (n) => {
+          const k = (n + h / 30) % 12;
+          return l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+        };
+        return [
+          Math.round(f(0) * 255),
+          Math.round(f(8) * 255),
+          Math.round(f(4) * 255),
+        ];
+      }
+
+      const cwCanvas = document.getElementById("colorWheel");
+      const cwCtx = cwCanvas.getContext("2d");
+      const cwSize = cwCanvas.width;
+      const cwCx = cwSize / 2,
+        cwCy = cwSize / 2,
+        cwR = cwSize / 2 - 1;
+
+      (function drawWheel() {
+        const img = cwCtx.createImageData(cwSize, cwSize);
+        for (let y = 0; y < cwSize; y++) {
+          for (let x = 0; x < cwSize; x++) {
+            const dx = x - cwCx,
+              dy = y - cwCy;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist <= cwR) {
+              const hue = ((Math.atan2(dy, dx) * 180) / Math.PI + 360) % 360;
+              const sat = dist / cwR;
+              const [r, g, b] = hslToRgb(hue, sat, 0.5);
+              const i = (y * cwSize + x) * 4;
+              img.data[i] = r;
+              img.data[i + 1] = g;
+              img.data[i + 2] = b;
+              img.data[i + 3] =
+                dist > cwR - 1 ? Math.round((cwR - dist) * 255) : 255;
+            }
+          }
+        }
+        cwCtx.putImageData(img, 0, 0);
+      })();
+
+      const colorDot = document.getElementById("colorDot");
+      const colorSwatch = document.getElementById("colorSwatch");
+      const colorLabel = document.getElementById("colorLabel");
+      const lightsSwatch = document.getElementById("lightsSwatch");
+      const lightsName = document.getElementById("lightsName");
+      const overlay = document.getElementById("colorModalOverlay");
+      let cwDragging = false;
+      let pickedHex = null;
+
+      function pickColor(clientX, clientY) {
+        const rect = cwCanvas.getBoundingClientRect();
+        const scaleX = cwSize / rect.width,
+          scaleY = cwSize / rect.height;
+        const cx = (clientX - rect.left) * scaleX;
+        const cy = (clientY - rect.top) * scaleY;
+        const dx = cx - cwCx,
+          dy = cy - cwCy;
+        if (Math.sqrt(dx * dx + dy * dy) > cwR) return;
+
+        colorDot.style.left = clientX - rect.left + "px";
+        colorDot.style.top = clientY - rect.top + "px";
+        colorDot.style.display = "block";
+
+        const px = cwCtx.getImageData(
+          Math.round(cx),
+          Math.round(cy),
+          1,
+          1,
+        ).data;
+        pickedHex =
+          "#" +
+          [px[0], px[1], px[2]]
+            .map((v) => v.toString(16).padStart(2, "0"))
+            .join("");
+        colorSwatch.style.background = pickedHex;
+        colorLabel.textContent = pickedHex.toUpperCase();
+      }
+
+      cwCanvas.addEventListener("mousedown", (e) => {
+        cwDragging = true;
+        pickColor(e.clientX, e.clientY);
+      });
+      document.addEventListener("mousemove", (e) => {
+        if (cwDragging) pickColor(e.clientX, e.clientY);
+      });
+      document.addEventListener("mouseup", () => (cwDragging = false));
+      cwCanvas.addEventListener(
+        "touchstart",
+        (e) => {
+          cwDragging = true;
+          pickColor(e.touches[0].clientX, e.touches[0].clientY);
+        },
+        { passive: true },
+      );
+      document.addEventListener(
+        "touchmove",
+        (e) => {
+          if (cwDragging) pickColor(e.touches[0].clientX, e.touches[0].clientY);
+        },
+        { passive: true },
+      );
+      document.addEventListener("touchend", () => (cwDragging = false));
+
+      document.getElementById("lightsBtn").addEventListener("click", () => {
+        overlay.classList.add("open");
+      });
+      document.getElementById("colorDoneBtn").addEventListener("click", () => {
+        overlay.classList.remove("open");
+        if (pickedHex) {
+          lightsSwatch.style.background = pickedHex;
+          lightsName.textContent = pickedHex.toUpperCase();
+        }
+      });
+      overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) overlay.classList.remove("open");
+      });
+
+      /* ── Weather recommendation ── */
+      const outsideTemp = 24;
+      const recEl = document.getElementById("weatherRec");
+      if (outsideTemp >= 22) {
+        recEl.textContent =
+          "It's warm out so a cool shower is recommended today.";
+        recEl.className = "weather-rec rec-cool";
+      } else if (outsideTemp <= 14) {
+        recEl.textContent = "Cold day ahead so a warm shower is recommended.";
+        recEl.className = "weather-rec rec-warm";
+      } else {
+        recEl.textContent = "Mild day som any shower temp works for you.";
+        recEl.className = "weather-rec rec-mild";
+      }
+    </script>
+  </body>
+</html>
