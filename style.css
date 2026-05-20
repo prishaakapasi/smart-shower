@@ -1129,3 +1129,240 @@ body.water-on .steam-wrap { opacity: 1; }
     font-weight: 300;
     animation: blink 0.6s step-end infinite;
 }
+
+/* ══════════════════════════════════════════
+   PHONE + TABLET  (≤ 1023 px)
+   All fixed widgets become in-flow flex items,
+   ordered: Heading → Temp → Music → Thoughts
+            → Weather → Lights → Flow.
+   Shower-head stays fixed (decorative top).
+   Loading screen, modal, steam, drops stay fixed.
+   ══════════════════════════════════════════ */
+@media screen and (max-width: 1023px) {
+
+    /* ── Body: scrollable flex column ── */
+    body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        /* 78 px clears the fixed shower-head (66 px visible + 12 px gap) */
+        padding-top: 78px;
+        padding-bottom: 32px;
+        box-sizing: border-box;
+        background-attachment: scroll;
+    }
+
+    /* ── Widget ordering: Music → Thoughts → Weather → Lights → Flow ── */
+    .heading-clip   { order: 1; }
+    .thermo-panel   { order: 2; }
+    .music-widget   { order: 3; }
+    .thoughts-widget { order: 4; }
+    .weather-widget { order: 5; }
+    .lights-panel   { order: 6; }
+    .flow-control   { order: 7; }
+
+    /* ── Shower head: stays fixed, scaled down ── */
+    .shower-wrap {
+        width: 160px;
+        top: -8px;
+        /* left: 50% and transform: translateX(-50%) stay the same */
+    }
+
+    /* ── Steam: keeps decorative fixed layer ── */
+    .steam-wrap {
+        position: fixed;
+        width: 220px;
+        height: 180px;
+        top: 0;
+    }
+
+    /* ── Page heading ── */
+    .heading-clip {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 100%;
+        max-width: 100%;
+        text-align: center;
+        padding: 0 16px;
+        box-sizing: border-box;
+        margin-bottom: 12px;
+    }
+
+    .main-heading {
+        font-size: 28px;
+        text-align: center;
+        width: 100%;
+        line-height: 1.1;
+    }
+
+    /* ── Temperature panel ── */
+    .thermo-panel {
+        position: relative;
+        top: auto;
+        left: auto;
+        /* remove the desktop translateY(-50%) centering */
+        transform: none;
+        width: calc(100% - 32px);
+        max-width: 380px;
+        margin: 0 auto 16px;
+        box-sizing: border-box;
+        gap: 10px;
+    }
+
+    /* prevent transform re-applying on ui-on */
+    body.ui-on .thermo-panel {
+        transform: none;
+    }
+
+    .thermometer-container {
+        width: 62px;
+    }
+
+    /* hide inline degree labels — digital readout below is enough */
+    .thermo-labels-col {
+        display: none;
+    }
+
+    .temp-big {
+        font-size: 28px;
+    }
+
+    .snap-btn {
+        font-size: 10px;
+        padding: 8px 12px;
+    }
+
+    /* ── All widgets: in-flow, full width ── */
+    .widget {
+        position: relative;
+        top: auto;
+        right: auto;
+        left: auto;
+        bottom: auto;
+        width: auto;
+        margin: 0 16px 14px;
+        /* keep the slide-in entrance animation */
+        transform: translateX(20px);
+        box-sizing: border-box;
+    }
+
+    /* weather: clear desktop top/right */
+    .weather-widget {
+        top: auto;
+        right: auto;
+        width: auto;
+    }
+
+    /* music: clear desktop left/bottom/width */
+    .music-widget {
+        left: auto;
+        right: auto;
+        bottom: auto;
+        width: auto;
+    }
+
+    /* fix music-widget entrance (desktop uses translateY, mobile uses translateX) */
+    body.widgets-on .music-widget {
+        transform: translateX(0);
+    }
+
+    /* music bar wraps on narrow screens */
+    .music-bar {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .music-art    { order: 1; flex-shrink: 0; }
+    .music-center { order: 2; flex: 1; min-width: 0; }
+    .music-controls { order: 3; flex-shrink: 0; }
+
+    /* karaoke row drops to its own line */
+    .karaoke-toggle-row {
+        order: 4;
+        flex: 0 0 100%;
+        border-left: none;
+        border-top: 1px solid rgba(255,255,255,0.15);
+        padding-left: 0;
+        padding-top: 10px;
+        justify-content: space-between;
+    }
+
+    /* thoughts: reset desktop transform (translateX(-50%) translateY(20px)) */
+    .thoughts-widget {
+        top: auto;
+        left: auto;
+        width: auto;
+        transform: translateX(20px); /* match base widget entrance */
+    }
+
+    body.widgets-on .thoughts-widget {
+        transform: translateX(0);
+    }
+
+    /* ── Water Flow ── */
+    .flow-control {
+        position: relative;
+        top: auto;
+        right: auto;
+        left: auto;
+        bottom: auto;
+        transform: none;
+        width: calc(100% - 32px);
+        max-width: 380px;
+        margin: 0 auto 14px;
+        box-sizing: border-box;
+    }
+
+    .flow-tube-wrap {
+        width: 100%;
+    }
+
+    .flow-tube {
+        width: 100%;
+    }
+
+    /* ── Shower Lights ── */
+    .bottom-panel {
+        position: relative;
+        top: auto;
+        right: auto;
+        left: auto;
+        bottom: auto;
+        width: auto;
+        margin: 0 16px 14px;
+        box-sizing: border-box;
+    }
+
+    .lights-panel {
+        right: auto;
+        bottom: auto;
+        width: auto;
+    }
+
+    /* ── Color modal: stays full-screen fixed overlay ── */
+    .color-modal-overlay {
+        position: fixed;
+    }
+
+    /* ── Loading screen: stays full-screen fixed ── */
+    .loading-screen {
+        position: fixed;
+    }
+}
+
+/* ── Tablet sizing tweaks (768–1023 px) ── */
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+    body        { padding-top: 94px; }
+    .shower-wrap { width: 200px; top: -10px; }
+    .main-heading { font-size: 40px; }
+    .thermometer-container { width: 75px; }
+    .thermo-panel { max-width: 500px; }
+    .flow-control { max-width: 500px; }
+    .widget { margin: 0 24px 16px; }
+    .bottom-panel { margin: 0 24px 16px; }
+}
